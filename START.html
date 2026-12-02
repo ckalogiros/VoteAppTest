@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d2d">
+    <title>εφαρμογή κοινωνικής συμμετοχής και κατανόησης των εννοιών</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Determine entrance direction
+            const direction = sessionStorage.getItem('pageDirection');
+
+            document.body.classList.add(
+                direction === 'prev' ? 'enter-prev' : 'enter-next'
+            );
+
+            sessionStorage.removeItem('pageDirection');
+
+            // Navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(link => {
+
+                link.addEventListener('click', function(e) {
+
+                    if (e.ctrlKey || e.metaKey || e.shiftKey ||
+                        e.altKey || e.button !== 0) return;
+
+                    e.preventDefault();
+
+                    const isNext = this.classList.contains('next');
+
+                    sessionStorage.setItem(
+                        'pageDirection',
+                        isNext ? 'next' : 'prev'
+                    );
+
+                    document.body.classList.add(
+                        isNext ? 'exit-next' : 'exit-prev'
+                    );
+
+                    setTimeout(() => {
+                        window.location.href = this.href;
+                    }, 300);
+
+                });
+
+            });
+
+        });
+    </script>
+</head>
+<body>
+<main>
+    <h1>Η ιδέα</h1>
+
+    <p class="intro">Η δημιουργία μιας ψηφιακής εφαρμογής που δίνει τη δυνατότητα στους πολίτες να συμμετέχουν ενεργά σε ζητήματα της συλλογικής ζωής, εκφράζοντας τις θέσεις τους μέσα από απλά, σαφή και στοχευμένα ερωτήματα.</p>
+    <div class="marg-b">
+        Η εφαρμογή επιδιώκει να δημιουργήσει έναν διαρκή δίαυλο επικοινωνίας με τους πολίτες, συνδυάζοντας τρεις λειτουργίες:
+    </div>
+
+    <div class="element">
+
+        <div class="font-bold pad-l">Συμμετοχή: </div>
+        <div class="pad-l2">Έκφραση γνώμης και θέσης πάνω σε ζητήματα δημόσιου ενδιαφέροντος.</div>
+        <div class="font-bold pad-l">Ενημέρωση:</div>
+        <div class="pad-l2">Πρόσβαση σε πληροφορίες και διαφορετικές όψεις των εξεταζόμενων ζητημάτων.</div>
+        <div class="font-bold pad-l">Γνωστική καλλιέργεια: </div>
+        <div class="pad-l2">Σταδιακή εξοικείωση με τις έννοιες που συγκροτούν την κοινωνική και πολιτική πραγματικότητα.</div>
+
+    </div>
+
+    <p class="text">Η εφαρμογή δεν αποσκοπεί απλώς στην καταγραφή απόψεων. Επιδιώκει να δημιουργήσει τις προϋποθέσεις ώστε ο πολίτης να κατανοεί βαθύτερα τα ζητήματα για τα οποία καλείται να τοποθετηθεί.
+        Έχει ουσιαστικά ένα ευρύτερο προσανατολισμό από εκείνον μιας συμβατικής πλατφόρμας δημοσκοπήσεων ή ηλεκτρονικής ψηφοφορίας.
+    </p>
+
+    <nav class="page-navigation">
+        <a href="START.html" class="nav-btn prev">
+            &#8592; Previous
+        </a>
+
+        <a href="page2.html" class="nav-btn next">
+            Next &#8594;
+        </a>
+    </nav>
+
+    <div class="bottom">ΣΥΜΜΕΤΟΧΗ ΣΤΗΝ ΨΗΦΙΑΚΗ ΕΠΟΧΗ</div>
+</main>
+</body>
+</html>
